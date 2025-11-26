@@ -6,6 +6,9 @@ authors = ["Silvio Traversaro <silvio.traversaro@iit.it>"]
 channels = ["conda-forge"]
 platforms = ["win-64", "linux-64", "osx-64", "linux-aarch64", "osx-arm64"]
 
+[activation]
+env = { CC="clang", CXX="clang++" }
+
 [tasks]
 configure = { cmd = [
     "cmake",
@@ -23,17 +26,17 @@ configure = { cmd = [
     "-DBUILD_TESTING:BOOL=ON"
 ] }
 
-build = { cmd = ["ninja", "-C", ".build"], depends_on = ["configure"] }
-test = { cmd = ["ctest", "--test-dir", ".build"], depends_on = ["build"] }
+build = { cmd = ["ninja", "-C", ".build"], depends-on = ["configure"] }
+test = { cmd = ["ctest", "--test-dir", ".build"], depends-on = ["build"] }
 
 [dependencies]
-cmake = "*"
-compilers = "*"
-make = "*"
-ninja = "*"
-pkg-config = "*"
-idyntree = "*"
-pinocchio = "*"
-catch2 = "*"
-eigenpy = "*"
-icub-models = "*"
+cmake = ">=4.2.0,<5"
+clangxx = ">=20"
+make = ">=4.4.1,<5"
+ninja = ">=1.13.2,<2"
+pkg-config = ">=0.29.2,<0.30"
+idyntree = ">=14.0.2,<15"
+pinocchio = ">=3.8.0,<4"
+catch2 = ">=3.8.0,<4"
+eigenpy = ">=3.12.0,<4"
+icub-models = ">=3.1.0,<4"
